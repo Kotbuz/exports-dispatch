@@ -1,22 +1,45 @@
 import type { Match } from "../types/tournament";
 import { ScoreBoard } from "./ScoreBoard";
+import { RefereeConstrols } from "./RefereeControls";
 
 interface MatchCardProps {
     match: Match;
+    onIncrementScore: (matchId: string, team: 'A' | 'B') => void;
 }
-
-export function MatchCard({ match }: MatchCardProps) {
+export function MatchCard({ match, onIncrementScore }: MatchCardProps) {
     return (
         <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            margin: '12px 0'
+            border: '1px solid #dfcbe1ff',
+            borderRadius: '10px',
+            padding: '16px',
+            background: '#fff'
         }}>
-            <span>{match.discipline}</span>
-            <span>{match.stage}</span>
-            <ScoreBoard teamA={match.teamA} teamB={match.teamB} scoreA={match.scoreA} scoreB={match.scoreB} />
-            <span>{match.startTime}</span>
+            <div style={{
+                display: 'flex',
+                justifyContent: 'space-between',
+                color: '#69475fff'
+            }}>
+                <span>{match.discipline} - {match.stage}</span>
+                <span>{match.status}</span>
+            </div>
+
+            <ScoreBoard
+                teamA={match.teamA}
+                teamB={match.teamB}
+                scoreA={match.scoreA}
+                scoreB={match.scoreB}
+            />
+
+            <div style={{ color: '#8a648bff' }}>
+                Начало: {match.startTime}
+            </div>
+            <RefereeConstrols
+                matchId={match.id}
+                teamA={match.teamA}
+                teamB={match.teamB}
+                refereeNote={match.refereeNote}
+                onIncrementScore={onIncrementScore}
+            />
         </div>
-    )
+    );
 }

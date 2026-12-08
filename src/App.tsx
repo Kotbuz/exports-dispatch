@@ -1,17 +1,19 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
-import { MatchCard } from './components/MatchCard'
+import { useState } from "react";
+import { INITIAL_MATCHES } from "./types/matches";
+import { DispatchProvider } from "./context/DispatchContext";
+import { ControlPanel } from "./components/ControlPanel";
+import { MatchList } from "./components/MatchList";
+import type { Match } from "./types/tournament";
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-    </>
-  )
+export default function App() {
+  const [matches, setMatches] = useState<Match[]>(INITIAL_MATCHES);
+  const hendleIncrementScore = (matchId: string, team: 'A' | 'B') => {
+    setMatches((prev) =>
+      prev.map((m) => {
+        if (m.id !== matchId) return m;
+        return team === 'A'
+          ? { ...m, scoreA: m.scoreA + 1 }
+          : { ...m, scoreB: m.scoreB + 1 }
+      }))
+  }
 }
-
-export default App

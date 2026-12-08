@@ -16,7 +16,7 @@ export const INITIAL_MATCHES: Match[] = [
     {
         id: 'MKAD',
         discipline: 'Dota 2',
-        stage: 'ПлэйОф',
+        stage: 'Плэй-Офф',
         teamA: 'Mr.MAKROTA',
         teamB: 'Победимые',
         scoreA: 14,

@@ -1,6 +1,6 @@
 export type Discipline = 'All' | 'CS2' | 'Dota 2' | 'Valorant';
 
-export type Stage = 'All' | 'Группа А' | 'ПлэйОф';
+export type Stage = 'All' | 'Группа А' | 'Плэй-Офф';
 
 export type ViewMode = 'Broadcast' | 'referee';
 
